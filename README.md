@@ -2,6 +2,8 @@
 
 **Lists, pins and "Open in file manager" for the Spaces sidebar of [Herdr](https://herdr.dev).**
 
+In the Herdr gallery: **[herdr.dev/mods/AlexJoom/herdr-space-groups](https://herdr.dev/mods/AlexJoom/herdr-space-groups)**
+
 ![Space Groups: pin a space, add a space to a list, open a space's folder in the file manager](media/demo.gif)
 
 ## The problem
