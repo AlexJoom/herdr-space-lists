@@ -35,7 +35,7 @@ All of Herdr's own sidebar still works: colored avatars, git branch and ahead/be
 | Move a space to a different list | Right-click → **Move to List ›** → the other list |
 | Take a space out of its list | Right-click → **Remove from "list name"**. Or drag it onto a space in the main list. |
 | Pin or unpin a space | Right-click → **Pin space** / **Unpin space**. Or drag it onto **Pinned**. |
-| Fold or open a list | Click the list's name |
+| Fold or open a list | Click the list's name. A folded list still shows the space you are in, for example after you click an agent in that space. |
 | Rename or delete a list | Right-click the list's name. When you delete a list, its spaces go back to the main list. They do not close. |
 | Open a space's folder | Right-click → **Open in file manager** (spaces on this computer only) |
 

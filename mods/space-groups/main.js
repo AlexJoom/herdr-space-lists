@@ -385,10 +385,11 @@ class Spaces {
     const shut = folded();
     const pre = [];
     let activePre = -1;
+    // A folded section still shows its active space (switched to from Agents, the
+    // picker or a key), so the space you are in is always in view.
     const section = (key, title, icon, rows) => {
       pre.push(this.sectionHead(key, title, icon, rows.length, t, collapsed));
-      if (shut.has(key)) return;
-      for (const r of rows) {
+      for (const r of shut.has(key) ? rows.filter((r) => r.w.active) : rows) {
         if (r.w.active) activePre = pre.length;
         pre.push(collapsed ? this.compact(r, t) : this.row({ ...r, tree: null, section: key }, t, 14));
       }
@@ -523,8 +524,10 @@ class Spaces {
             .text_size(11).text_color(t.foreground).bg(t.raised).cursor_pointer().hover(s => s.bg(t.hover))
             .on_click((_e, cx) => { cx.stop_propagation(); cx.write_to_clipboard(login); this.copiedLogin = login; cx.notify(); })
             .child(this.copiedLogin === login ? "Copied" : "Copy")))] : [];
-      const items = [cell(head), ...guidance, ...(folded ? [] : mine.length ? mine.map(draw) : [loading(m) ? loadingRow(m) : cell(empty)])];
-      const first = folded ? -1 : mine.findIndex(r => r.w.active);
+      // Folded: only its active space, as in a folded list.
+      const shown = folded ? mine.filter(r => r.w.active) : mine;
+      const items = [cell(head), ...guidance, ...(folded ? shown.map(draw) : mine.length ? mine.map(draw) : [loading(m) ? loadingRow(m) : cell(empty)])];
+      const first = shown.findIndex(r => r.w.active);
       if (first >= 0) this.activeAt = before + 1 + guidance.length + first;
       before += items.length;
       return items;
