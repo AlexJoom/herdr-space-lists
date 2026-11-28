@@ -15,7 +15,7 @@ Ready-to-post text for sharing Space Groups. Attach `media/demo.mp4` (or `media/
 
 X allows 280 characters on a free account (a link counts as 23, an emoji as 2). Both posts fit. Use the copy button on each box.
 
-**Option 1: with the problem (about 260 characters)**
+**Option 1: with the problem (about 270 characters)**
 
 ```text
 I made Space Groups, a mod for the @herdrdev Spaces sidebar.
