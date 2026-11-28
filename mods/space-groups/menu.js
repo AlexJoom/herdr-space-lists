@@ -27,7 +27,7 @@ function prompt(p) {
 
 // Each item: { label, icon, act, rule? (a line above it), checked?, hint? (dim text on the
 // right), next? (opens a page of this menu instead of closing it) }.
-// The lists page: every list, then New list… and Remove from list, under a Back row.
+// The lists page: every list, then New list…, under a Back row.
 function listItems(id) {
   const current = folderOf(id);
   return [
@@ -40,7 +40,6 @@ function listItems(id) {
       act: () => assign(id, f.id === current ? null : f.id),
     })),
     { label: "New list…", icon: "folder-plus", rule: true, act: () => prompt({ action: "new-folder", space: id }) },
-    ...(current ? [{ label: `Remove from "${folders().find((f) => f.id === current)?.name}"`, icon: "minus", act: () => assign(id, null) }] : []),
   ];
 }
 
@@ -56,6 +55,7 @@ function spaceItems(id, git, page) {
       ? { label: "Unpin space", icon: "pin-off", act: () => togglePin(id) }
       : { label: "Pin space", icon: "pin", act: () => togglePin(id) },
     { label: current ? "Move to List" : "Add to List", icon: "folder", hint: current?.name, trail: "chevron-right", next: (m) => { m.page = "lists"; m.at = folderOf(id) ? 1 + folders().findIndex((f) => f.id === folderOf(id)) : 1; } },
+    ...(current ? [{ label: `Remove from "${current.name}"`, icon: "minus", act: () => assign(id, null) }] : []),
     ...(local
       ? [{
           label: `Open in ${fileManagerName()}`, icon: "folder", rule: true,

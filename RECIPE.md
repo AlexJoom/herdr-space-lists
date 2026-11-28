@@ -22,7 +22,8 @@ This file is the brief: enough to build the mod from an empty folder. The files 
 - **Right-click a space:** a popup at the pointer, 240px wide:
   - **Pin space** / **Unpin space**.
   - **Add to List ›** when the space is in no list, **Move to List ›** (with the list's name dim on the right) when it is in one. It does not close the popup: the popup shows a second page:
-    - **Back**, then every list (a check on the current one; clicking the current one takes the space out), then **New list…**, then **Remove from "list name"** only when the space is in a list.
+    - **Back**, then every list (a check on the current one; clicking the current one takes the space out), then **New list…**.
+  - **Remove from "list name"**, directly under Move to List, only when the space is in a list.
   - **Open in file manager** (Finder on macOS, Explorer on Windows): only for spaces on this computer.
   - Herdr's own items: **Rename**, the worktree items when the space is in a git repo, **Close**.
   - ↑/↓ move, Enter runs, → opens the lists page, ← goes back, Esc closes.
@@ -75,7 +76,7 @@ The mod installs no keys.
 ## Done when
 
 - A new list from the header button shows as an empty section; right-click a space → Add to List › → that list moves the space under it.
-- A space in a list shows **Move to List ›** with the list's name; its page has **Remove from "name"**; a space in no list has no Remove item.
+- A space in a list shows **Move to List ›** with the list's name, and **Remove from "name"** on the first level; a space in no list has no Remove item.
 - Pin space moves the space under a new Pinned header at the top; Unpin moves it back.
 - Dragging a space onto a row inside a list puts it in that list.
 - Right-click empty space in the list shows New list… and New space.

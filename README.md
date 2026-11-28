@@ -31,7 +31,7 @@ All of Herdr's own sidebar still works: colored avatars, git branch and ahead/be
 | Make a list | Click the **New list** button (folder with a plus) next to `+` in the Spaces header, or right-click empty space in the list → **New list…** |
 | Put a space in a list | Right-click the space → **Add to List ›** → the list. Or drag the space onto the list's name, or onto any space that is already in that list. |
 | Move a space to a different list | Right-click → **Move to List ›** → the other list |
-| Take a space out of its list | Right-click → **Move to List ›** → **Remove from "list name"**. Or drag it onto a space in the main list. |
+| Take a space out of its list | Right-click → **Remove from "list name"**. Or drag it onto a space in the main list. |
 | Pin or unpin a space | Right-click → **Pin space** / **Unpin space**. Or drag it onto **Pinned**. |
 | Fold or open a list | Click the list's name |
 | Rename or delete a list | Right-click the list's name. When you delete a list, its spaces go back to the main list. They do not close. |
