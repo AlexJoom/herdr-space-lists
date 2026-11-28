@@ -54,8 +54,9 @@ This file is the brief: enough to build the mod from an empty folder. The files 
 - `mods/space-groups/main.js`: a clone of Herdr's shipped `spaces` mod (`herdr-app do mod.clone '{"name":"spaces","as":"space-groups"}'`), with: the class split into a dispatcher and a plain `Spaces` class; `grouped()` now builds Pinned and the list sections and hands the other rows to the original code (renamed `machineGroups(rows, …)`); `sectionHead()` for the headers and drop targets; `row()` takes a section and an indent; the right-click opens this mod's menu; a New list button in the header; a right-click handler on the list for empty space.
 - `mods/space-groups/menu.js`: the menu (from Herdr's `menu` mod: the same space items, worktree checks and keyboard) and the dialog (from Herdr's `prompt` mod).
 - `mods/space-groups/store.js`: the shared-state helpers and Open in file manager.
+- `mods/space-groups/update.js` and `version.js`: new versions, copied from DB Explorer (`REPO` and `NAME` changed). Once a day, and never while `checking()` is true, `git ls-remote --tags --refs <repo>.git` finds the newest release tag (pre-releases are ignored); the time and result are kept in `data/space-groups/updates.json`. When it is newer than `mod.json`'s version, the sidebar shows a note (only when it is wide, not on the rail) with **Update**, **What's new**, **Not now** (skip that version) and **Stop checking** (`"off": true`). **Update** clones only that tag, checks that its `mod.json` has that version, runs `herdr-app check` on it, moves the old folder to `<folder>.old`, copies the new one, and moves the old one back if the copy fails. A linked folder gets no button: "run git pull in <target>". Herdr hot-reloads the mod after the copy, so no new tab is needed.
 - `mods/space-groups/icons/`: Lucide icons copied from Herdr's `workspace-chrome` mod, so the mod does not depend on another mod's files.
-- `mod.json`: `{ "place": "none", "title": "Space Lists" }`.
+- `mod.json`: `{ "place": "none", "title": "Space Lists", "version": "X.Y.Z" }`. The version must match the release tag `vX.Y.Z` (see RELEASING.md).
 
 ## Install
 
@@ -72,6 +73,7 @@ The mod installs no keys.
 - A drop on a header must clear `pressed` itself: the list's own mouse-up also clears it, after.
 - `setShared` in `render` only when something changed, or every mod re-renders in a loop.
 - `herdr-app check` runs `hc machine ls` for real, as Herdr's own `spaces` mod does.
+- The update check must not run while `checking()` is true, or `herdr-app check` would go to the network.
 
 ## Done when
 

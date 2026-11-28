@@ -71,6 +71,17 @@ The agent reads [RECIPE.md](RECIPE.md) and all the files, copies the mod, and po
    ```
    Herdr reloads on save. Run `herdr-app status` to see errors, if there are any.
 
+### Updates
+
+Herdr does not update a mod that you copied from GitHub, so Space Lists does it itself. Once a day it asks GitHub for the release tags of this repo (`git ls-remote --tags`). When a newer release is available, a note at the top of the sidebar shows it, with four buttons:
+
+- **Update:** downloads only that release, checks it with `herdr-app check`, and puts it in place of the old folder. If something fails, the old version stays. Herdr then reloads the sidebar. Your lists and pins stay.
+- **What's new:** opens the release notes on GitHub.
+- **Not now:** says nothing more until there is a version newer than that one.
+- **Stop checking:** no more checks. To check again, delete `~/.config/herdr-app/data/space-groups/updates.json`.
+
+If your mod folder is a link to a git clone, the note tells you to run `git pull` there, and shows no **Update** button. All versions are in [CHANGELOG.md](CHANGELOG.md).
+
 ### Remove it
 
 Change `"mod": "space-groups"` back to `"mod": "spaces"` in your layout, or switch back to Herdr's layout with `herdr-app do layout.switch '{"name":"main"}'`. Then delete `~/.config/herdr-app/mods/space-groups/`.
@@ -80,7 +91,8 @@ Change `"mod": "space-groups"` back to `"mod": "spaces"` in your layout, or swit
 - **Tested with:** herdr-app 0.1.18 on Linux (GNOME). The macOS and Windows file manager commands (`open`, `explorer`) are included but not tested yet.
 - **Earlier name:** this mod was first called Space Groups. Its folder, its id in your layout and its saved keys still use `space-groups`, so nothing changes for an existing install.
 - **Where your lists are saved:** in Herdr's shared state (`~/.config/herdr-app/shared.json`), under the keys `space-groups.pins`, `space-groups.folders`, `space-groups.assign` and `space-groups.folded`. When you close a space, the mod removes it from its pin and its list.
-- **What it runs:** `git` (read-only, for the branch shown next to each space, as Herdr's own sidebar does), `hc machine ls` (for remote machines, as Herdr's sidebar does), and, only when you click **Open in file manager**, `gio open` or `xdg-open` on Linux, `open` on macOS, or `explorer` on Windows. It makes no network requests.
+- **What it runs:** `git` (read-only, for the branch shown next to each space, as Herdr's own sidebar does), `hc machine ls` (for remote machines, as Herdr's sidebar does), and, only when you click **Open in file manager**, `gio open` or `xdg-open` on Linux, `open` on macOS, or `explorer` on Windows.
+- **Network:** its only network request is the daily update check: `git ls-remote --tags` to this GitHub repo. It sends nothing else. Click **Stop checking** to turn it off (see [Updates](#updates)). **Update** downloads a release from the same repo, only when you click it.
 - **Remote spaces:** lists and pins work for spaces on any machine. **Open in file manager** shows only for spaces on this computer, because the folder of a remote space is not on your disk.
 
 ### Files
@@ -90,9 +102,13 @@ mods/space-groups/
   main.js    the sidebar (Herdr's spaces mod, plus Pinned, the lists and drag targets)
   menu.js    the right-click menus and the list name dialog
   store.js   pins, lists and assignments in shared state; Open in file manager
-  mod.json
+  update.js  the daily check for new versions and the Update button
+  version.js version numbers and tags (tests: node --test mods/space-groups/*.test.js)
+  mod.json   the title and the version
   icons/     Lucide icons (ISC license)
 RECIPE.md    the brief: enough for an agent to build or install the mod
+CHANGELOG.md all versions
+RELEASING.md how to make a release
 demo/        the source of the README animation (made with the Stageshow kit)
 ```
 

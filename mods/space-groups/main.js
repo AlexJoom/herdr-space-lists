@@ -11,9 +11,10 @@
 
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, ScrollHandle } from "gpui-base";
-import { spaces, machines, panes, run, openOverlay, exec, hc, theme, shared, setShared, watchFolder, window, layout, props } from "herdr";
+import { spaces, machines, panes, run, openOverlay, exec, hc, theme, shared, setShared, watchFolder, window, layout, props, checking, notify } from "herdr";
 import { pins, folders, assignments, folded, toggleFolded, togglePin, assign, isPinned, prune, moveToSection } from "./store.js";
 import { Menu, Prompt } from "./menu.js";
+import { checkForUpdate, installVersion, openLink, skipVersion, stopChecking } from "./update.js";
 
 const ICON = (name) => `mods/space-groups/icons/${name}.svg`;
 
@@ -128,6 +129,52 @@ class Spaces {
     cx.timer.every(15000, cx => this.refreshMachines(cx));
     // Refresh only when the refs could have changed (see `due`).
     cx.timer.every(250, (cx) => this.checkNew(cx));
+    // New versions: at most one look a day (see update.js).
+    this.update = null;
+    if (!checking()) cx.spawn(async (cx) => { this.update = await checkForUpdate().catch(() => null); cx.notify(); });
+  }
+
+  // A newer release is on GitHub: what it is, and a way to install it, read about it, or hush.
+  updateBanner(t) {
+    const u = this.update;
+    const link = (id, label, tooltip, onClick, solid = false) => div().id(id).flex_none().px(8).h(22).flex().items_center().rounded(5).text_size(11)
+      .when(solid, (e) => e.bg(t.accent).text_color(t.accent_foreground).font_semibold())
+      .when(!solid, (e) => e.text_color(t.muted).hover((s) => s.bg(t.hover)))
+      .cursor_pointer().tooltip(tooltip).on_click((_e, cx) => onClick(cx)).child(label);
+    const hide = (cx, fn) => { this.update = null; cx.notify(); cx.spawn(async () => { await fn(); }); };
+    const body = u.busy ? `Installing version ${u.latest}…`
+      : u.kind === "link" ? `Version ${u.latest} is available (you have ${u.current}). This mod is a link to a folder: run "git pull" in ${u.target}.`
+        : `Version ${u.latest} is available. You have ${u.current}.`;
+    return v_flex().flex_none().gap(6).mx(8).mb(6).px(10).py(8).rounded(8).bg(t.raised).text_size(11)
+      .child(div().font_semibold().text_color(t.foreground).child("A new version of Space Lists"))
+      .child(div().text_color(t.muted).child(body))
+      .when(Boolean(u.error), (e) => e.child(div().text_color(t.ansi1).child(u.error)))
+      .when(!u.busy, (e) => e.child(h_flex().gap(4).flex_wrap()
+        .when(u.kind !== "link", (e) => e
+          .child(link("sg-up-install", "Update", `Download release ${u.latest} from GitHub and install it in place of ${u.current}`, (cx) => this.installUpdate(cx), true)))
+        .child(link("sg-up-notes", "What's new", u.notes, () => { openLink(u.notes); }))
+        .child(link("sg-up-skip", "Not now", `Say nothing until a version newer than ${u.latest}`, (cx) => hide(cx, () => skipVersion(u.latest))))
+        .child(link("sg-up-off", "Stop checking", "No more checks for new versions. Delete data/space-groups/updates.json to check again.", (cx) => hide(cx, stopChecking)))));
+  }
+
+  // Herdr reloads a mod when its files change, so the sidebar shows the new version by itself.
+  installUpdate(cx) {
+    const u = this.update;
+    if (!u || u.busy) return;
+    u.busy = true;
+    u.error = null;
+    cx.notify();
+    cx.spawn(async (cx) => {
+      try {
+        await installVersion(u.latest);
+        this.update = null;
+        notify({ title: `Space Lists ${u.latest} installed`, body: "The sidebar now runs the new version. Your lists and pins are kept.", level: "success", timeout: 8000 });
+      } catch (e) {
+        u.error = `The update failed, nothing changed: ${String(e?.message ?? e)}`;
+      }
+      u.busy = false;
+      cx.notify();
+    });
   }
 
   checkNew(cx) {
@@ -675,6 +722,8 @@ class Spaces {
           .child(svg(ICON("folder-plus")).size(14))))
         .child(div().id("space-new").size(26).flex_none().flex().items_center().justify_center().rounded(6).hover(s => s.bg(t.hover).text_color(t.foreground))
           .on_click(() => run("space.new")).child(svg("mods/space-groups/icons/plus.svg").size(14))))
+      // The rail has no room for it: it shows when the sidebar is wide again.
+      .when(!collapsed && Boolean(this.update), el => el.child(this.updateBanner(t)))
       .child(v_flex().flex_1().min_h(0).px(collapsed ? 0 : 8).pb(14).overflow_y_scrollbar().mode("always").track_scroll(this.scroll)
         // A block above (another mod's) growing, or the window resizing, shrinks this list and can push the active space out.
         .on_size_change((_size, cx) => { if (this.activeAt >= 0) { this.scroll.scroll_to_item(this.activeAt); cx.notify(); } })
