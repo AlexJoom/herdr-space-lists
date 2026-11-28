@@ -1,10 +1,10 @@
-# Space Groups
+# Space Lists
 
-Herdr's Spaces sidebar, plus three things: **lists** (named groups of spaces, like folders), **pins** (spaces kept at the top), and **Open in file manager** for a space's folder. Everything else is Herdr's own `spaces` mod (herdr-app 0.1.18), unchanged.
+Organize your spaces into lists. Herdr's Spaces sidebar, plus three things: **lists** (named groups of spaces, like folders), **pins** (spaces kept at the top), and **Open in file manager** for a space's folder. Everything else is Herdr's own `spaces` mod (herdr-app 0.1.18), unchanged.
 
-![Space Groups](preview.png)
+![Space Lists](preview.png)
 
-This file is the brief: enough to build the mod from an empty folder. The files next to it (`mods/space-groups/`) are one build of it. It replaces a piece of the current layout (the `spaces` block); it is not a new window.
+This file is the brief: enough to build the mod from an empty folder. The files next to it (`mods/space-groups/`) are one build of it. The mod's folder and saved keys keep the name `space-groups` from its first version, so layouts that use it keep working. It replaces a piece of the current layout (the `spaces` block); it is not a new window.
 
 ## What you see
 
@@ -55,7 +55,7 @@ This file is the brief: enough to build the mod from an empty folder. The files 
 - `mods/space-groups/menu.js`: the menu (from Herdr's `menu` mod: the same space items, worktree checks and keyboard) and the dialog (from Herdr's `prompt` mod).
 - `mods/space-groups/store.js`: the shared-state helpers and Open in file manager.
 - `mods/space-groups/icons/`: Lucide icons copied from Herdr's `workspace-chrome` mod, so the mod does not depend on another mod's files.
-- `mod.json`: `{ "place": "none", "title": "Space Groups" }`.
+- `mod.json`: `{ "place": "none", "title": "Space Lists" }`.
 
 ## Install
 

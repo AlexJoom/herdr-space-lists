@@ -2,7 +2,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, Folder, FolderOpen, FolderPlus,
 import { Bar, Menu, Popover, Stage, Text, Window, type Act } from '../../kit'
 import './space-groups.css'
 
-// Space Groups for Herdr: a long, flat list of spaces gets organised in three
+// Space Lists for Herdr: a long, flat list of spaces gets organised in three
 // right-clicks. Beats: pin "billing" (it glides up into Pinned); put "web-app"
 // in the "Client work" list (it glides into the list); open "infra" in the
 // file manager (a file window comes forward over the terminal). Hold, close

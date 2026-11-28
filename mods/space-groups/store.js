@@ -1,4 +1,4 @@
-// Space Groups' saved state, kept in Herdr's shared state (saved in shared.json):
+// Space Lists' saved state, kept in Herdr's shared state (saved in shared.json):
 //   space-groups.pins     [spaceId]                 pinned spaces, in the order they were pinned
 //   space-groups.folders  [{ id, name }]            folders, in the order they were made
 //   space-groups.assign   { spaceId: folderId }     the folder each space is in

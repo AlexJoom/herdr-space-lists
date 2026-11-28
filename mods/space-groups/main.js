@@ -1,4 +1,4 @@
-// Space Groups: Herdr's spaces sidebar (cloned from the shipped `spaces` mod) with
+// Space Lists: Herdr's spaces sidebar (cloned from the shipped `spaces` mod) with
 // three additions:
 //   1. Folders: right-click a space > a folder name, or drag it onto a folder's header.
 //   2. Pins: right-click > Pin space, or drag it onto the Pinned header. Pinned spaces show first.

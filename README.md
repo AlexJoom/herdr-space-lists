@@ -1,10 +1,10 @@
-# Space Groups for Herdr
+# Space Lists for Herdr
 
-**Lists, pins and "Open in file manager" for the Spaces sidebar of [Herdr](https://herdr.dev).**
+**Organize your spaces into lists. Lists, pins and "Open in file manager" for the Spaces sidebar of [Herdr](https://herdr.dev).**
 
-In the Herdr gallery: **[herdr.dev/mods/AlexJoom/herdr-space-groups](https://herdr.dev/mods/AlexJoom/herdr-space-groups)**
+In the Herdr gallery: **[herdr.dev/gallery](https://herdr.dev/gallery/?type=mods)**, then search for *Space Lists*.
 
-![Space Groups: pin a space, add a space to a list, open a space's folder in the file manager](media/demo.gif)
+![Space Lists: pin a space, add a space to a list, open a space's folder in the file manager](media/demo.gif)
 
 ## The problem
 
@@ -14,7 +14,7 @@ Herdr gives you one space per project, per worktree, per client. That is the poi
 - **The important spaces get lost.** The two or three projects you use all day are mixed in with old experiments and one-off worktrees.
 - **Getting to a project's files takes a detour.** To see a space's folder in your file manager, you go to a terminal and type `xdg-open .`, or you search for the path.
 
-## What Space Groups does
+## What Space Lists does
 
 It replaces Herdr's Spaces sidebar with the same sidebar plus three things:
 
@@ -48,7 +48,7 @@ The sidebar shows **Pinned** first, then your lists, then all other spaces. Herd
 In a terminal inside Herdr, give your coding agent this prompt. Use the copy button at the right of the box:
 
 ```text
-Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/AlexJoom/herdr-space-groups
+Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/AlexJoom/herdr-space-lists
 ```
 
 The agent reads [RECIPE.md](RECIPE.md) and all the files, copies the mod, and points your layout's Spaces block at it.
@@ -57,8 +57,8 @@ The agent reads [RECIPE.md](RECIPE.md) and all the files, copies the mod, and po
 
 1. Copy the mod into Herdr:
    ```sh
-   git clone https://github.com/AlexJoom/herdr-space-groups
-   cp -r herdr-space-groups/mods/space-groups ~/.config/herdr-app/mods/
+   git clone https://github.com/AlexJoom/herdr-space-lists
+   cp -r herdr-space-lists/mods/space-groups ~/.config/herdr-app/mods/
    herdr-app check ~/.config/herdr-app/mods/space-groups
    ```
 2. Herdr's own layouts are read-only, so use a layout of your own. If you do not have one yet, make a copy of the default layout (this also switches to it):
@@ -78,6 +78,7 @@ Change `"mod": "space-groups"` back to `"mod": "spaces"` in your layout, or swit
 ## Details
 
 - **Tested with:** herdr-app 0.1.18 on Linux (GNOME). The macOS and Windows file manager commands (`open`, `explorer`) are included but not tested yet.
+- **Earlier name:** this mod was first called Space Groups. Its folder, its id in your layout and its saved keys still use `space-groups`, so nothing changes for an existing install.
 - **Where your lists are saved:** in Herdr's shared state (`~/.config/herdr-app/shared.json`), under the keys `space-groups.pins`, `space-groups.folders`, `space-groups.assign` and `space-groups.folded`. When you close a space, the mod removes it from its pin and its list.
 - **What it runs:** `git` (read-only, for the branch shown next to each space, as Herdr's own sidebar does), `hc machine ls` (for remote machines, as Herdr's sidebar does), and, only when you click **Open in file manager**, `gio open` or `xdg-open` on Linux, `open` on macOS, or `explorer` on Windows. It makes no network requests.
 - **Remote spaces:** lists and pins work for spaces on any machine. **Open in file manager** shows only for spaces on this computer, because the folder of a remote space is not on your disk.
@@ -97,7 +98,7 @@ demo/        the source of the README animation (made with the Stageshow kit)
 
 ## Credits and license
 
-Space Groups starts from Herdr's own `spaces`, `menu` and `prompt` mods (herdr-app 0.1.18, Apache-2.0). See [NOTICE](NOTICE). The icons are from [Lucide](https://lucide.dev) (ISC).
+Space Lists starts from Herdr's own `spaces`, `menu` and `prompt` mods (herdr-app 0.1.18, Apache-2.0). See [NOTICE](NOTICE). The icons are from [Lucide](https://lucide.dev) (ISC).
 
 Licensed under the [Apache License 2.0](LICENSE).
 
