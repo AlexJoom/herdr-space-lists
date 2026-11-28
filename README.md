@@ -45,9 +45,11 @@ The sidebar shows **Pinned** first, then your lists, then all other spaces. Herd
 
 ### With your agent (the Herdr way)
 
-In a terminal inside Herdr, ask your coding agent:
+In a terminal inside Herdr, give your coding agent this prompt. Use the copy button at the right of the box:
 
-> Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/AlexJoom/herdr-space-groups
+```text
+Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/AlexJoom/herdr-space-groups
+```
 
 The agent reads [RECIPE.md](RECIPE.md) and all the files, copies the mod, and points your layout's Spaces block at it.
 
