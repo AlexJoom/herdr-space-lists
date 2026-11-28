@@ -11,18 +11,39 @@ Ready-to-post text for sharing Space Groups. Attach `media/demo.mp4` (or `media/
 - One space per project is great until you have 30 of them. Space Groups gives them lists and pins.
 - Stop scrolling for the right space.
 
-## Short post (X, Bluesky, Mastodon, LinkedIn)
+## Short posts (X, Bluesky, Mastodon, LinkedIn)
 
-> I made Space Groups, a mod for @herdr's Spaces sidebar.
->
-> One space per project is the best part of Herdr, but after a few weeks the sidebar is one long list. Space Groups adds:
-> 📁 lists of spaces (like folders)
-> 📌 pinned spaces at the top
-> 🗂️ right-click → Open in file manager
->
-> Install: ask your agent to "add this mod: github.com/AlexJoom/herdr-space-groups"
+X allows 280 characters on a free account (a link counts as 23, an emoji as 2). Both posts fit. Use the copy button on each box.
 
-(On platforms with no Herdr account to tag, write "Herdr" without the @.)
+**Option 1: with the problem (about 255 characters)**
+
+```text
+I made Space Groups, a mod for the Herdr Spaces sidebar.
+
+One space per project is great, until the sidebar is one long list. Space Groups adds:
+📁 lists of spaces
+📌 pinned spaces
+🗂️ Open in file manager
+
+Ask your agent to "add this mod: github.com/AlexJoom/herdr-space-groups"
+```
+
+**Option 2: short (about 150 characters)**
+
+```text
+Too many spaces in Herdr? I made Space Groups:
+📁 lists of spaces
+📌 pinned spaces
+🗂️ right-click → Open in file manager
+
+github.com/AlexJoom/herdr-space-groups
+```
+
+Tips:
+
+- Attach `media/demo.mp4`: on X, a video gets more attention than a link.
+- With Option 2, reply to your own post with the install prompt from the README.
+- To tag Herdr, first find its real account from the links on herdr.dev. Do not guess the handle.
 
 ## Longer post (Reddit, Hacker News "Show HN", Discord)
 
