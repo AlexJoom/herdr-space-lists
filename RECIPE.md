@@ -1,0 +1,84 @@
+# Space Groups
+
+Herdr's Spaces sidebar, plus three things: **lists** (named groups of spaces, like folders), **pins** (spaces kept at the top), and **Open in file manager** for a space's folder. Everything else is Herdr's own `spaces` mod (herdr-app 0.1.18), unchanged.
+
+![Space Groups](preview.png)
+
+This file is the brief: enough to build the mod from an empty folder. The files next to it (`mods/space-groups/`) are one build of it. It replaces a piece of the current layout (the `spaces` block); it is not a new window.
+
+## What you see
+
+- The Spaces header: "Spaces", then a **New list** button (`folder-plus` icon, tooltip "New list"), then Herdr's `+`.
+- Under it, in this order:
+  1. **Pinned** (only when a space is pinned): a 26px header with a `pin` icon, the word Pinned, the count and a chevron. Under it, the pinned spaces in the order they were pinned.
+  2. **One section per list**, in the order the lists were made: the same header with a `folder` icon and the list's name. Under it, the spaces in that list, in Herdr's own space order. A list with no spaces still shows its header, so you can drop onto it.
+  3. A 1px rule, then **every other space**, drawn exactly as Herdr's `spaces` mod draws them (machine groups, worktrees under their repo, git tail).
+- Rows in Pinned and in lists are indented 14px and show the avatar, not the worktree branch glyph.
+- In the narrow rail (sidebar under 160px), section headers become 32px icon cells with a tooltip ("Client work (3)").
+
+## How it behaves
+
+- **Click a section header:** fold or open it. Folded sections are saved.
+- **Right-click a space:** a popup at the pointer, 240px wide:
+  - **Pin space** / **Unpin space**.
+  - **Add to List ›** when the space is in no list, **Move to List ›** (with the list's name dim on the right) when it is in one. It does not close the popup: the popup shows a second page:
+    - **Back**, then every list (a check on the current one; clicking the current one takes the space out), then **New list…**, then **Remove from "list name"** only when the space is in a list.
+  - **Open in file manager** (Finder on macOS, Explorer on Windows): only for spaces on this computer.
+  - Herdr's own items: **Rename**, the worktree items when the space is in a git repo, **Close**.
+  - ↑/↓ move, Enter runs, → opens the lists page, ← goes back, Esc closes.
+- **Right-click a list's header:** **Rename list…**, **Delete list**. Deleting a list moves its spaces back to the main list; no space closes.
+- **Right-click empty space in the list:** **New list…**, **New space**.
+- **New list…** opens a centered dialog, "New list", with one field (placeholder "List name"), Cancel and Save. Enter saves, Esc cancels. From a space's menu, the new list also gets that space.
+- **Drag a space** (press, move, release):
+  - onto **Pinned**: pins it.
+  - onto a list's header: puts it in that list and unpins it.
+  - onto a space row: it joins that row's section (Pinned at that place, that list, or the main list), and Herdr's own order moves it next to that row.
+  - The header under the pointer highlights while you drag.
+- **Open in file manager** opens the space's live folder (its first terminal's current folder, else the folder it was made in). On Linux it runs `gio open <folder>`; without gio, `setsid -f xdg-open <folder>`. A failure shows an error toast.
+
+## How it works
+
+- One mod, three roles, chosen by `props().role`: the sidebar (no role), `"menu"` (the popup) and `"prompt"` (the list name dialog). `main.js` exports one `View` that hands `init` and `render` to a plain class for its role. The popups open with `openOverlay({ mod: "space-groups", kind: "popup" | "dialog", props: { role, ... } })`.
+- State lives in Herdr's shared state (saved in `shared.json`), so every copy of the mod sees it:
+  - `space-groups.pins`: `[spaceId]`
+  - `space-groups.folders`: `[{ id, name }]` (lists; ids like `f<time><random>`)
+  - `space-groups.assign`: `{ spaceId: listId }`
+  - `space-groups.folded`: `[listId | "pinned"]`
+- A pinned space shows only under Pinned, even if it is also in a list.
+- On every render, pins and assignments of spaces that no longer exist are removed (never while `spaces()` is empty, at start).
+- The sidebar's scroll-to-active logic counts the new header and row items, so the active space still scrolls into view.
+
+## Built from
+
+- `mods/space-groups/main.js`: a clone of Herdr's shipped `spaces` mod (`herdr-app do mod.clone '{"name":"spaces","as":"space-groups"}'`), with: the class split into a dispatcher and a plain `Spaces` class; `grouped()` now builds Pinned and the list sections and hands the other rows to the original code (renamed `machineGroups(rows, …)`); `sectionHead()` for the headers and drop targets; `row()` takes a section and an indent; the right-click opens this mod's menu; a New list button in the header; a right-click handler on the list for empty space.
+- `mods/space-groups/menu.js`: the menu (from Herdr's `menu` mod: the same space items, worktree checks and keyboard) and the dialog (from Herdr's `prompt` mod).
+- `mods/space-groups/store.js`: the shared-state helpers and Open in file manager.
+- `mods/space-groups/icons/`: Lucide icons copied from Herdr's `workspace-chrome` mod, so the mod does not depend on another mod's files.
+- `mod.json`: `{ "place": "none", "title": "Space Groups" }`.
+
+## Install
+
+1. Copy `mods/space-groups/` to `~/.config/herdr-app/mods/space-groups/`. Never overwrite an unrelated mod with the same name: ask first.
+2. Run `herdr-app check ~/.config/herdr-app/mods/space-groups`.
+3. Herdr's shipped layouts are read-only. In the person's own layout, change the block with `"id": "spaces"` to `"content": { "mod": "space-groups" }`. If they have no layout of their own, ask, then run `herdr-app do layout.clone '{"name":"main","as":"my-layout"}'` (this switches to it) and edit that.
+4. Run `herdr-app status` (no errors) and `herdr-app shot` to see the sidebar.
+
+The mod installs no keys.
+
+## Watch out
+
+- Each right-click handler on a row or header calls `cx.stop_propagation()`, or the list's own handler opens the empty-space menu too.
+- A drop on a header must clear `pressed` itself: the list's own mouse-up also clears it, after.
+- `setShared` in `render` only when something changed, or every mod re-renders in a loop.
+- `herdr-app check` runs `hc machine ls` for real, as Herdr's own `spaces` mod does.
+
+## Done when
+
+- A new list from the header button shows as an empty section; right-click a space → Add to List › → that list moves the space under it.
+- A space in a list shows **Move to List ›** with the list's name; its page has **Remove from "name"**; a space in no list has no Remove item.
+- Pin space moves the space under a new Pinned header at the top; Unpin moves it back.
+- Dragging a space onto a row inside a list puts it in that list.
+- Right-click empty space in the list shows New list… and New space.
+- Open in file manager opens the folder in the system file manager.
+- Lists, pins and folded sections are still there after Herdr restarts.
+- Deleting a list keeps its spaces open, back in the main list.

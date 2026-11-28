@@ -1,0 +1,346 @@
+.sgd .ss-stage {
+  overflow: hidden;
+  background: var(--ss-well);
+}
+
+/* Corner bleed: inset top and left, off the right and the bottom */
+.sgd .sgd-win {
+  position: absolute;
+  top: 48px;
+  left: 48px;
+  width: 780px;
+  height: 460px;
+  box-shadow: var(--ss-shadow-hero);
+  --ss-fade: 150px;
+}
+
+.sgd .ss-window__main {
+  background: #121212;
+}
+
+.sgd .ss-window__side {
+  background: #171717;
+}
+
+.sgd .sgd-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.sgd .sgd-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 16px;
+  color: var(--ss-text);
+  font-size: 11.5px;
+}
+
+.sgd .sgd-title {
+  flex: 1;
+}
+
+.sgd .sgd-ib {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--ss-text);
+}
+
+.sgd .sgd-list {
+  position: relative;
+  /* An inner crop on purpose: the list runs on past the shot, under the fade */
+  overflow: hidden;
+  flex: 1;
+  margin: 2px 8px 0;
+}
+
+/* Sections, the rule and rows sit at their slots by a transform and glide */
+.sgd .sgd-sec,
+.sgd .sgd-row,
+.sgd .sgd-rule {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  transition: transform 0.5s cubic-bezier(0.45, 0, 0.1, 1), opacity 0.3s ease, background-color 0.15s ease;
+}
+
+.sgd .sgd-sec {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 8px;
+  color: var(--ss-text);
+  font-size: 11px;
+  opacity: 0;
+}
+
+.sgd .sgd-sec svg {
+  flex: none;
+}
+
+.sgd .sgd-sec[data-show] {
+  opacity: 1;
+}
+
+.sgd .sgd-sec__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.sgd .sgd-rule {
+  height: 1px;
+  margin: 0 8px;
+  background: var(--ss-line);
+}
+
+.sgd .sgd-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+
+/* Every row is 14px short of the list, so a row in a section steps in by a
+   transform, never by its padding, and keeps its insets */
+.sgd .sgd-row {
+  right: 14px;
+}
+
+.sgd .sgd-sec,
+.sgd .sgd-row,
+.sgd .sgd-rule,
+.sgd .sgd-files {
+  will-change: transform;
+}
+
+.sgd .sgd-row[data-active] {
+  background: #262626;
+}
+
+.sgd .sgd-row[data-open] {
+  background: #222;
+}
+
+.sgd .sgd-av {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.sgd .sgd-name {
+  color: var(--ss-text-strong);
+  font-size: 13px;
+}
+
+.sgd .sgd-tail {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.sgd .sgd-rest {
+  position: absolute;
+  bottom: 40px;
+  left: 140px;
+  width: 20px;
+  height: 20px;
+}
+
+/* The terminal pane: filler */
+.sgd .sgd-term {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px 20px;
+}
+
+.sgd .sgd-pane {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+/* The menu: Herdr's popup, at the pointer */
+.sgd .sgd-menu {
+  position: absolute;
+  z-index: 3;
+  width: 206px;
+  padding: 5px;
+  font-size: 12.8px;
+}
+
+.sgd .sgd-view {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* Two pages side by side; Add to List slides the lists page in */
+.sgd .sgd-pages {
+  display: flex;
+  width: 200%;
+  will-change: transform;
+  transition: transform 0.32s cubic-bezier(0.45, 0, 0.1, 1);
+}
+
+.sgd .sgd-pages[data-page='lists'] {
+  transform: translateX(-50%);
+}
+
+.sgd .sgd-page {
+  flex: none;
+  width: 50%;
+}
+
+.sgd .sgd-mi__label {
+  flex: 1;
+}
+
+.sgd .sgd-mi__trail {
+  margin-right: 2px;
+}
+
+.sgd .sgd-mi {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  color: var(--ss-text-strong);
+}
+
+.sgd .sgd-mi svg {
+  flex: none;
+  color: var(--ss-text);
+}
+
+/* The file window comes forward over the terminal, its left edge on the sidebar line */
+.sgd .sgd-files {
+  position: absolute;
+  z-index: 2;
+  top: 136px;
+  left: 298px;
+  width: 352px;
+  opacity: 0;
+  translate: 0 10px;
+  scale: 0.98;
+  transition: opacity 0.35s ease, translate 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), scale 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sgd .sgd-files[data-show] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+.sgd .sgd-fm {
+  position: relative;
+  height: 234px;
+  box-shadow: var(--ss-shadow-satellite);
+}
+
+.sgd .sgd-fm .ss-window__body {
+  background: #1d1d1d;
+}
+
+.sgd .sgd-fm-close {
+  position: absolute;
+  z-index: 1;
+  /* In the title bar, level with the lights */
+  top: -29px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: #2c2c2c;
+  color: var(--ss-text-strong);
+}
+
+.sgd .sgd-fm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 8px;
+  padding: 20px 16px;
+}
+
+.sgd .sgd-fm-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.sgd .sgd-fm-icon {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  color: #6e9be8;
+}
+
+.sgd .sgd-doc {
+  width: 24px;
+  height: 30px;
+  border-radius: 3px;
+  background: #3a3a3a;
+}
+
+.sgd .sgd-fm-name {
+  color: var(--ss-text-strong);
+  font-size: 12px;
+}
+
+.sgd .sgd-restpt {
+  position: absolute;
+  right: 120px;
+  bottom: 30px;
+  width: 10px;
+  height: 10px;
+}
+
+/* Narrow: the sidebar is the shot; the file window straddles the right edge */
+.sgd .ss-stage[data-layout='compact'] .sgd-win {
+  left: 16px;
+  width: 420px;
+}
+
+.sgd .ss-stage[data-layout='compact'] .sgd-files {
+  top: 250px;
+  left: 120px;
+  width: 260px;
+}
+
+.sgd .ss-stage[data-layout='compact'] .sgd-fm {
+  height: 190px;
+}
+
+/* The page leaving fades as it slides, so the clip's edge never cuts sharp words */
+.sgd .sgd-page {
+  transition: opacity 0.24s ease;
+}
+
+.sgd .sgd-pages[data-page='lists'] .sgd-page:first-child,
+.sgd .sgd-pages:not([data-page='lists']) .sgd-page:last-child {
+  opacity: 0;
+}

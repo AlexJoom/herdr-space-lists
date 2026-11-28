@@ -1,0 +1,7 @@
+# Rehearsal notes
+
+- **Gold examples copied:** `reorder` (rows that sit at their slots by a transform and glide between them) for the list; `hero-demo` (cursor beats, a window coming forward) for the story.
+- **Changed:** a dark Herdr-like window in a corner bleed (48px gutter top and left, off the right and the bottom, the foot faded). The sidebar is the subject; the terminal pane is filler. Three beats: Pin space (billing glides up into a new Pinned section); Add to List › → Client work (the menu slides to its lists page; web-app glides into the list); Open in file manager (a file window comes forward over the terminal, its left edge on the sidebar line). Hold, close the file window with its ×, and the two changes undo in place, last change first.
+- **Checked:** `film.mjs --gate` on the full loop at 720 wide: `rehearsal passed`. Contact sheets read frame by frame: section changes, the menu opening up near the bottom edge, the two-page menu slide, the file window, the reset and the loop seam (state and cursor back at the start).
+- **Open notes from the film:** a "hard edge" note on the menu's page slide (the leaving page fades while the clip passes it); a manual note that the list count changes from 1 to 2 in place.
+- **Not checked:** the `compact` (phone column) design. It was removed, because the scene ships as a fixed-size GIF and MP4 for a README, not as a live component in a page. The light theme and reduced motion were not filmed for the same reason.
