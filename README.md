@@ -2,7 +2,7 @@
 
 **Organize your spaces into lists. Lists, pins and "Open in file manager" for the Spaces sidebar of [Herdr](https://herdr.dev).**
 
-In the Herdr gallery: **[herdr.dev/gallery](https://herdr.dev/gallery/?type=mods)**, then search for *Space Lists*.
+More about it, with the video: **[alexandrostzoumas.com/tools/herdr](https://alexandrostzoumas.com/tools/herdr/)**. In the Herdr gallery: **[herdr.dev/gallery](https://herdr.dev/gallery/?type=mods)**, then search for *Space Lists*.
 
 ![Space Lists: pin a space, add a space to a list, open a space's folder in the file manager](media/demo.gif)
 
