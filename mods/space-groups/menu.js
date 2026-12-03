@@ -1,11 +1,12 @@
 // The right-click menu, opened as a popup with props
-//   { role: "menu", kind: "space", id }   a space: pin, folder, file manager, and Herdr's own items
+//   { role: "menu", kind: "space", id }   a space: pin, list, file manager, and Herdr's own items (Color too)
 //   { role: "menu", kind: "folder", id }  a folder: rename, delete
 // and the name dialog, props { role: "prompt", action: "new-folder" | "rename-folder", id?, space?, value? }.
 // ↑/↓ move, Enter runs, Esc closes.
 import { div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input } from "gpui-base";
-import { run, props, closeOverlay, openOverlay, theme, spaces, exec, notify } from "herdr";
+import { run, props, closeOverlay, openOverlay, theme, spaces, exec, notify, shared, setShared } from "herdr";
+import { DEFAULT_COLOR, PALETTE, markFill } from "./spaces.js";
 import {
   folders, folderOf, isPinned, togglePin, assign, deleteFolder, newFolder, renameFolder,
   placeOf, openInFileManager, fileManagerName,
@@ -26,7 +27,8 @@ function prompt(p) {
 }
 
 // Each item: { label, icon, act, rule? (a line above it), checked?, hint? (dim text on the
-// right), next? (opens a page of this menu instead of closing it) }.
+// right), next? (opens a page of this menu instead of closing it), swatch? (a color
+// shown in place of the icon) }.
 // The lists page: every list, then New list…, under a Back row.
 function listItems(id) {
   const current = folderOf(id);
@@ -43,10 +45,26 @@ function listItems(id) {
   ];
 }
 
+// The colors page: the space's mark in each of Herdr's six colors.
+function colorItems(id) {
+  const current = shared("space.colors")?.[id] ?? DEFAULT_COLOR;
+  return [
+    { label: "Back", icon: "chevron-left", next: (m) => { m.page = null; m.at = 0; } },
+    ...PALETTE.map(([token, name], i) => ({
+      label: name,
+      swatch: token,
+      checked: token === current,
+      rule: i === 0,
+      act: () => { if (spaces().some((s) => s.id === id)) setShared("space.colors", { ...(shared("space.colors") ?? {}), [id]: token }); },
+    })),
+  ];
+}
+
 function spaceItems(id, git, page) {
   const s = spaces().find((x) => x.id === id);
   if (!s) return [];
   if (page === "lists") return listItems(id);
+  if (page === "colors") return colorItems(id);
   const current = folders().find((f) => f.id === folderOf(id));
   const pinned = isPinned(id);
   const local = !s.machine;
@@ -74,6 +92,7 @@ function spaceItems(id, git, page) {
         ]
       : []),
     ...(git === "linked" ? [{ label: "Remove worktree", icon: "git-branch", act: () => openOverlay({ mod: "worktree", kind: "dialog", width: 440, height: 260, props: { space: id, action: "remove" } }) }] : []),
+    { label: "Color", icon: "circle-check", trail: "chevron-right", next: (m) => { m.page = "colors"; m.at = 1 + Math.max(0, PALETTE.findIndex(([token]) => token === (shared("space.colors")?.[id] ?? DEFAULT_COLOR))); } },
     { label: "Close", icon: "x", rule: true, act: () => run("space.close", { id }) },
   ];
 }
@@ -136,7 +155,7 @@ export class Menu {
         if (e.key === "down") this.at = (this.at + 1) % list.length;
         else if (e.key === "up") this.at = (this.at + list.length - 1) % list.length;
         else if (e.key === "enter") this.choose(this.at, cx);
-        else if (e.key === "left" && this.page) { this.page = null; this.at = 1; }
+        else if (e.key === "left" && this.page) list[0].next(this);
         else if (e.key === "right" && list[this.at]?.next) list[this.at].next(this);
         else if (e.key === "escape") closeOverlay(props().overlay);
         else return;
@@ -158,8 +177,11 @@ export class Menu {
                 .when(i === this.at, (el) => el.bg(t.selected))
                 .hover((s) => s.bg(t.hover))
                 .on_click((_e, cx) => this.choose(i, cx))
-                .child(svg(ICON(it.icon)).size(14).flex_none().text_color(it.checked ? t.accent : t.muted))
+                .child(it.swatch
+                  ? h_flex().size(14).flex_none().rounded(4).bg(markFill(t, it.swatch))
+                  : svg(ICON(it.icon)).size(14).flex_none().text_color(it.checked ? t.accent : t.muted))
                 .child(div().flex_1().min_w(0).truncate().child(it.label))
+                .when(Boolean(it.swatch && it.checked), (el) => el.child(svg(ICON("check")).size(13).flex_none().text_color(t.accent)))
                 .when(Boolean(it.hint), (el) => el.child(div().flex_none().max_w(80).truncate().text_size(11).text_color(t.dim).child(it.hint)))
                 .when(Boolean(it.trail), (el) => el.child(svg(ICON(it.trail)).size(12).flex_none().text_color(t.dim))),
             ),
