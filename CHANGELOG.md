@@ -3,6 +3,17 @@
 All versions of Space Lists. Each version has a tag `vX.Y.Z` and a GitHub release with the same notes.
 The version in `mods/space-groups/mod.json` is the version of the files.
 
+## 1.2.0 (2026-12-03)
+
+- **Made for Herdr 0.1.19 and its new sidebar.** Space Lists now starts from the new Spaces list:
+  the new rows, the "Search or run" field on macOS, and the narrow rail with space marks.
+- **Space marks:** Settings › Look › Space marks shows a color dot or a letter for each space, in your
+  lists too.
+- **Color** in a space's right-click menu, as in Herdr's own menu.
+- To use the new look, use a copy of Herdr's new layout: see *Install* in the README. Your current
+  layout still works, with the new rows.
+- Still works with Herdr 0.1.18. There, the mark is a color dot.
+
 ## 1.1.0 (2026-11-28)
 
 - **New name: Space Lists** (it was Space Groups). The repo is now

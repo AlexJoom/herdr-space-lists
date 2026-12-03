@@ -4,8 +4,10 @@ Copyright 2026 Alexandros Tzoumas (https://github.com/AlexJoom)
 This product includes software from herdr-app (https://github.com/herdrdev/herdr-app),
 licensed under the Apache License 2.0:
 
-  - mods/space-groups/main.js is derived from Herdr's shipped `spaces` mod (herdr-app 0.1.18).
-  - mods/space-groups/menu.js is derived from Herdr's shipped `menu` and `prompt` mods (herdr-app 0.1.18).
+  - mods/space-groups/spaces.js and main.js are derived from Herdr's shipped `sheet-side` mod
+    (herdr-app 0.1.19), which is derived from its `spaces` mod.
+  - mods/space-groups/menu.js is derived from Herdr's shipped `menu` and `prompt` mods (herdr-app 0.1.18)
+    and the menu of its `sheet-side` mod (herdr-app 0.1.19).
 
 Changes: added pinned spaces, lists of spaces, drag targets, an "Open in file manager"
 action, a two-page right-click menu and a right-click menu for empty list space.

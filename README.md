@@ -24,7 +24,7 @@ It replaces Herdr's Spaces sidebar with the same sidebar plus three things:
 | 📌 | **Pins**: keep the spaces you use all day at the top. | Right-click a space → **Pin space**. Or drag the space onto **Pinned**. |
 | 🗂️ | **Open in file manager**: open the space's current folder in Nautilus, Finder or Explorer. | Right-click a space → **Open in file manager**. |
 
-All of Herdr's own sidebar still works: colored avatars, git branch and ahead/behind, worktrees under their repo, groups per machine, drag to reorder, Rename, worktree actions and Close.
+All of Herdr's own sidebar still works: space marks (color dots or letters, in Settings › Look), git branch and ahead/behind, worktrees under their repo, groups per machine, the narrow rail, drag to reorder, Rename, worktree actions, Color and Close.
 
 ## How to use it
 
@@ -65,10 +65,12 @@ The agent reads [RECIPE.md](RECIPE.md) and all the files, copies the mod, and po
    ```sh
    herdr-app do layout.clone '{"name":"main","as":"my-layout"}'
    ```
-3. In `~/.config/herdr-app/layouts/my-layout.json`, find the block with `"id": "spaces"` and change its mod:
+   Your copy keeps the look of the Herdr version that you copied it from. To get the look of a newer Herdr, make a new copy and do step 3 again.
+3. In `~/.config/herdr-app/layouts/my-layout.json`, find the block with `"id": "spaces"` and change its content to Space Lists:
    ```json
    { "id": "spaces", "type": "block", "content": { "mod": "space-groups" } }
    ```
+   In a copy of Herdr 0.1.19's layout, this block has `"content": { "mod": "sheet-side", "props": { "part": "spaces" } }`. Replace only this block. The other `sheet-side` blocks (the top row, Agents and the footer) stay.
    Herdr reloads on save. Run `herdr-app status` to see errors, if there are any.
 
 ### Updates
@@ -88,7 +90,7 @@ Change `"mod": "space-groups"` back to `"mod": "spaces"` in your layout, or swit
 
 ## Details
 
-- **Tested with:** herdr-app 0.1.18 on Linux (GNOME). The macOS and Windows file manager commands (`open`, `explorer`) are included but not tested yet.
+- **Tested with:** herdr-app 0.1.19 on Linux (GNOME), in a copy of its new layout and in a copy of the 0.1.18 layout. It is made to work with herdr-app 0.1.18 too, but that is not tested. The macOS and Windows file manager commands (`open`, `explorer`) are included but not tested yet.
 - **Earlier name:** this mod was first called Space Groups. Its folder, its id in your layout and its saved keys still use `space-groups`, so nothing changes for an existing install.
 - **Where your lists are saved:** in Herdr's shared state (`~/.config/herdr-app/shared.json`), under the keys `space-groups.pins`, `space-groups.folders`, `space-groups.assign` and `space-groups.folded`. When you close a space, the mod removes it from its pin and its list.
 - **What it runs:** `git` (read-only, for the branch shown next to each space, as Herdr's own sidebar does), `hc machine ls` (for remote machines, as Herdr's sidebar does), and, only when you click **Open in file manager**, `gio open` or `xdg-open` on Linux, `open` on macOS, or `explorer` on Windows.
@@ -99,7 +101,8 @@ Change `"mod": "space-groups"` back to `"mod": "spaces"` in your layout, or swit
 
 ```
 mods/space-groups/
-  main.js    the sidebar (Herdr's spaces mod, plus Pinned, the lists and drag targets)
+  main.js    the sidebar: header, update note, the menu and dialog roles
+  spaces.js  the space list (from Herdr's sidebar), plus Pinned, the lists and drag targets
   menu.js    the right-click menus and the list name dialog
   store.js   pins, lists and assignments in shared state; Open in file manager
   update.js  the daily check for new versions and the Update button
@@ -110,11 +113,12 @@ RECIPE.md    the brief: enough for an agent to build or install the mod
 CHANGELOG.md all versions
 RELEASING.md how to make a release
 demo/        the source of the README animation (made with the Stageshow kit)
+upstream/    Herdr's own sidebar files that the mod starts from, to compare with new Herdr versions
 ```
 
 ## Credits and license
 
-Space Lists starts from Herdr's own `spaces`, `menu` and `prompt` mods (herdr-app 0.1.18, Apache-2.0). See [NOTICE](NOTICE). The icons are from [Lucide](https://lucide.dev) (ISC).
+Space Lists starts from Herdr's own `sheet-side` (herdr-app 0.1.19), `menu` and `prompt` mods (Apache-2.0). See [NOTICE](NOTICE). The icons are from [Lucide](https://lucide.dev) (ISC).
 
 Licensed under the [Apache License 2.0](LICENSE).
 

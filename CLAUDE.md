@@ -18,6 +18,7 @@ The display name is **Space Lists** and the repo is `AlexJoom/herdr-space-lists`
 
 ## Other
 
+- A new Herdr version can change its own sidebar. `spaces.js` and `main.js` come from Herdr's `sheet-side` mod; `upstream/` keeps the shipped copy they start from. After a Herdr update, follow upstream/README.md, and test in a copy of Herdr's newest `main` layout and in an older layout.
 - The README must name every network request the mod makes and say how to turn it off.
 - MARKETING.md is local only (in .gitignore): draft posts, not for the public repo.
 - The README animation is made from `demo/`; demo/README.md tells how to make it again.
