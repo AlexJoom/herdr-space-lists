@@ -1,6 +1,6 @@
 # Space Lists
 
-Organize your spaces into lists. Herdr's Spaces sidebar, plus three things: **lists** (named groups of spaces, like folders), **pins** (spaces kept at the top), and **Open in file manager** for a space's folder. Everything else is the space list of Herdr's own sidebar (`sheet-side`, herdr-app 0.1.19), unchanged.
+Organize your spaces into lists in Herdr's Spaces sidebar. A list is a named group of spaces, like a folder: one list for each project, client or workspace. Pin a space to keep it at the top. Drag a space onto a list or onto Pinned, or right-click it. Fold a list to hide its spaces. **Open in file manager** opens the folder of a space in Finder, Explorer or Files. Everything else is the space list of Herdr's own sidebar (`sheet-side`, herdr-app 0.1.19), unchanged.
 
 ![Space Lists](preview.png)
 

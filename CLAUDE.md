@@ -16,6 +16,14 @@ The installed copy in `~/.config/herdr-app/mods/space-groups/` is always a relea
 
 The display name is **Space Lists** and the repo is `AlexJoom/herdr-space-lists`. The mod was first called Space Groups, so the folder, the layout id (`"mod": "space-groups"`) and the saved keys (`space-groups.*`) keep the name `space-groups`. Keep them: if they change, existing installs lose their lists and pins.
 
+## How people find the mod
+
+- The [Herdr gallery](https://herdr.dev/gallery/?type=mods) lists the mod because the repository has the topic `herdr-mod`. It updates within one hour after a push.
+- The gallery card shows the name (the `# Space Lists` heading of RECIPE.md) and `preview.png`. Its blurb is the first paragraph of RECIPE.md, and the gallery cuts it at 500 characters.
+- The search only filters: a mod shows when the query is in its name, blurb or owner. The order comes from the stars (Popular) or from the last push (New), not from the match.
+- So keep the words that people search for in the first paragraph of RECIPE.md: space, sidebar, list, group, folder, pin, organize, project, workspace and file manager. Do not put other text before the first heading.
+- To see the live data, read `https://assets.herdr.dev/mods/index.json`.
+
 ## Other
 
 - A new Herdr version can change its own sidebar. `spaces.js` and `main.js` come from Herdr's `sheet-side` mod; `upstream/` keeps the shipped copy they start from. After a Herdr update, follow upstream/README.md, and test in a copy of Herdr's newest `main` layout and in an older layout.

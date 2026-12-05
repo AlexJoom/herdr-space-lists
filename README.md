@@ -4,6 +4,8 @@
 
 More about it, with the video: **[alexandrostzoumas.com/tools/herdr](https://alexandrostzoumas.com/tools/herdr/)**. In the Herdr gallery: **[herdr.dev/gallery](https://herdr.dev/gallery/?type=mods)**, then search for *Space Lists*.
 
+If Space Lists helps you, please star this repository. The [Herdr gallery](https://herdr.dev/gallery/?type=mods) sorts mods by stars, so a star helps other people find it.
+
 ![Space Lists: pin a space, add a space to a list, open a space's folder in the file manager](media/demo.gif)
 
 ## The problem
