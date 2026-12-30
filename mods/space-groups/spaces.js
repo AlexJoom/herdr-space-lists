@@ -10,7 +10,8 @@ import { div, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
 import * as herdr from "herdr";
 import { spaces, machines, panes, run, openOverlay, exec, hc, shared, setShared, watchFolder, window, checking } from "herdr";
-import { pins, folders, assignments, folded as foldedSections, toggleFolded, togglePin, assign, isPinned, prune, moveToSection } from "./store.js";
+import { pins, folders, assignments, folded as foldedSections, toggleFolded, togglePin, assign, isPinned, prune, moveToSection, inListOrder, sectionIds } from "./store.js";
+import { landsAfter } from "./order.js";
 
 // Layout options (Settings › Look) came with Herdr 0.1.19. Read through the
 // module so that 0.1.18 still loads the mod: there, every option is its default.
@@ -366,11 +367,11 @@ export class SpaceList {
   }
 
   listMenu(id) {
-    openOverlay({ mod: "space-groups", kind: "popup", width: 200, height: 120, props: { role: "menu", kind: "folder", id } });
+    openOverlay({ mod: "space-groups", kind: "popup", width: 200, height: 160, props: { role: "menu", kind: "folder", id } });
   }
 
   // A section's header: Pinned, or a list. Click folds it; drop a dragged space on it
-  // to pin it or put it in the list; right-click a list for Rename and Delete.
+  // to pin it or put it in the list; right-click a list for Rename, Sort by name and Delete.
   sectionHead(key, title, icon, count, t, collapsed) {
     const isList = key !== "pinned";
     const shut = foldedSections().has(key);
@@ -438,7 +439,10 @@ export class SpaceList {
       }
     };
     if (pinIds.length) section("pinned", "Pinned", "pin", pinIds.map((id) => byId.get(id)));
-    for (const f of folders()) section(f.id, f.name, "folder", all.filter((r) => inList(r) && a[r.w.id] === f.id));
+    for (const f of folders()) {
+      const ids = all.filter((r) => inList(r) && a[r.w.id] === f.id).map((r) => r.w.id);
+      section(f.id, f.name, "folder", inListOrder(f.id, ids).map((id) => byId.get(id)));
+    }
     const items = this.machineGroups(rest, t, collapsed, sp, ms, (r) => draw(r));
     if (!pre.length) return items;
     const rule = div().id("sg-rule").flex_none().mx(8).my(5).h(1).bg(t.border);
@@ -615,11 +619,14 @@ export class SpaceList {
   }
 
   // `section`: "pinned" or a list's id for a row in that section, else null. A space
-  // dropped on a row joins the row's section.
+  // dropped on a row joins the row's section, at that place.
   row({ w, i, g, tree }, t, fill, fromIndex, sp, section = null, indent = 0) {
     const on = w.active;
     const emoji = EMOJI.exec(w.name)?.[0];
     const letters = lettersOn();
+    const target = this.pressed !== null && this.over === w.id && this.pressed !== w.id;
+    // Pinned and the lists have their own order; the main list has Herdr's.
+    const after = target && (section === null ? fromIndex < i : landsAfter(sectionIds(section), this.pressed, w.id));
     return v_flex()
       .relative()
       .id(`space-${w.id}`)
@@ -632,10 +639,10 @@ export class SpaceList {
       .when(on, (el) => el.bg(t.selected))
       .when(!on, (el) => el.hover((s) => s.bg(t.hover)))
       .when(this.pressed === w.id && this.over !== w.id, (el) => el.opacity(0.5))
-      .when(this.pressed !== null && this.over === w.id && this.pressed !== w.id, (el) => el.child(
+      .when(target, (el) => el.child(
         div().absolute().left(0).right(0).h(2).bg(t.accent)
-          .when(fromIndex < i, line => line.bottom(0))
-          .when(fromIndex > i, line => line.top(0)),
+          .when(after, line => line.bottom(0))
+          .when(!after, line => line.top(0)),
       ))
       .on_mouse_down("left", () => {
         this.pressed = w.id;
@@ -644,7 +651,8 @@ export class SpaceList {
       .on_mouse_move((_e, cx) => {
         if (this.pressed === null) return;
         const source = sp.find(s => s.id === this.pressed);
-        const over = source && (source.machine ?? null) === (w.machine ?? null) ? w.id : null;
+        // Herdr's order is per machine; a list can mix machines.
+        const over = source && (section !== null || (source.machine ?? null) === (w.machine ?? null)) ? w.id : null;
         if (this.over !== over || this.overHead) {
           this.over = over;
           this.overHead = null;
@@ -658,8 +666,10 @@ export class SpaceList {
         this.over = null;
         if (from !== null && over === w.id && from !== w.id) {
           moveToSection(from, section, w.id);
-          const index = spaces().findIndex(s => s.id === w.id);
-          if (index !== -1) run("space.move", { id: from, index: index + 1 });
+          const now = spaces();
+          const index = now.findIndex(s => s.id === w.id);
+          const source = now.find(s => s.id === from);
+          if (index !== -1 && source && (source.machine ?? null) === (w.machine ?? null)) run("space.move", { id: from, index: index + 1 });
         } else if (from === w.id) run("space.select", { id: w.id });
         cx.notify();
       })

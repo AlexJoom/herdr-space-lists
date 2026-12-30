@@ -12,7 +12,7 @@ This file is the brief: enough to build the mod from an empty folder. The files 
 - The Spaces header: "Spaces", then a **New list** button (`folder-plus` icon, tooltip "New list"), then Herdr's `+`. Under it, the update note when there is one.
 - Under it, in this order:
   1. **Pinned** (only when a space is pinned): a 26px header with a `pin` icon, the word Pinned, the count and a chevron. Under it, the pinned spaces in the order they were pinned.
-  2. **One section per list**, in the order the lists were made: the same header with a `folder` icon and the list's name. Under it, the spaces in that list, in Herdr's own space order. A list with no spaces still shows its header, so you can drop onto it.
+  2. **One section per list**, in the order the lists were made: the same header with a `folder` icon and the list's name. Under it, the spaces in that list, in the list's own order (Herdr's space order until you sort the list; spaces that come later go to the end). A list with no spaces still shows its header, so you can drop onto it.
   3. A 1px rule, then **every other space**, drawn exactly as Herdr's sidebar draws them (machine groups, worktrees under their repo, git tail).
 - Rows in Pinned and in lists are indented 14px and show the space's mark, not the worktree branch glyph.
 - The mark follows Settings › Look › Space marks (`layoutOptions().space_marks`): a color dot, or a letter on a strong color. Without that option (Herdr 0.1.18, or a layout without it) it is the color dot.
@@ -29,13 +29,13 @@ This file is the brief: enough to build the mod from an empty folder. The files 
   - **Open in file manager** (Finder on macOS, Explorer on Windows): only for spaces on this computer.
   - Herdr's own items: **Rename**, the worktree items when the space is in a git repo, **Color ›** (a page: **Back**, then Herdr's six colors with a swatch, a check on the current one; it sets `space.colors`), **Close**.
   - ↑/↓ move, Enter runs, → opens a page, ← goes back, Esc closes.
-- **Right-click a list's header:** **Rename list…**, **Delete list**. Deleting a list moves its spaces back to the main list; no space closes.
+- **Right-click a list's header:** **Rename list…**, **Sort by name** (only with two or more spaces), **Delete list**. Sort by name sorts once, A to Z: it ignores case and a leading emoji, and compares numbers by value. Deleting a list moves its spaces back to the main list; no space closes.
 - **Right-click empty space in the list:** **New list…**, **New space**.
 - **New list…** opens a centered dialog, "New list", with one field (placeholder "List name"), Cancel and Save. Enter saves, Esc cancels. From a space's menu, the new list also gets that space.
 - **Drag a space** (press, move, release):
   - onto **Pinned**: pins it.
   - onto a list's header: puts it in that list and unpins it.
-  - onto a space row: it joins that row's section (Pinned at that place, that list, or the main list), and Herdr's own order moves it next to that row.
+  - onto a space row: it joins that row's section (Pinned, that list, or the main list) at that place. Dragged down in the same section it lands after the row, else before it; a line shows where. Pinned and each list keep their own order, so worktrees and spaces of different machines can go in any order there. On the same machine, Herdr's own order moves it next to that row too.
   - The header under the pointer highlights while you drag.
 - **Open in file manager** opens the space's live folder (its first terminal's current folder, else the folder it was made in). On Linux it runs `gio open <folder>`; without gio, `setsid -f xdg-open <folder>`. A failure shows an error toast.
 
@@ -46,9 +46,10 @@ This file is the brief: enough to build the mod from an empty folder. The files 
   - `space-groups.pins`: `[spaceId]`
   - `space-groups.folders`: `[{ id, name }]` (lists; ids like `f<time><random>`)
   - `space-groups.assign`: `{ spaceId: listId }`
+  - `space-groups.order`: `{ listId: [spaceId] }` (only for lists that were sorted)
   - `space-groups.folded`: `[listId | "pinned"]`
 - A pinned space shows only under Pinned, even if it is also in a list.
-- On every render, pins and assignments of spaces that no longer exist are removed (never while `spaces()` is empty, at start).
+- On every render, pins, assignments and list orders of spaces that no longer exist (or left the list) are removed (never while `spaces()` is empty, at start).
 - The sidebar's scroll-to-active logic counts the new header and row items, so the active space still scrolls into view.
 
 ## Built from
@@ -56,6 +57,7 @@ This file is the brief: enough to build the mod from an empty folder. The files 
 - `mods/space-groups/spaces.js`: Herdr's `sheet-side/spaces.js` (herdr-app 0.1.19), with: `grouped()` now builds Pinned and the list sections and hands the other rows to the original code (renamed `machineGroups(rows, …, draw)`); `sectionHead()` for the headers and drop targets; `row()` takes a section and an indent; a folded machine group still shows its active space; the right-click opens this mod's menu; icons from this mod's `icons/`. `layoutOptions` is read as `herdr.layoutOptions?.()` through `import * as herdr from "herdr"`, because Herdr 0.1.18 does not have it and a missing named import stops the whole mod.
 - `mods/space-groups/main.js`: the `spaces` part of Herdr's `sheet-side/main.js` (the search row, the header, the scroll to the active space, drag cancel), plus a dispatcher for the three roles, a New list button, the update note and a right-click handler on the list for empty space.
 - `mods/space-groups/menu.js`: the menu (from Herdr's `menu` mod: the same space items, worktree checks and keyboard; the Color page from `sheet-side/menus.js`) and the dialog (from Herdr's `prompt` mod).
+- `mods/space-groups/order.js`: the order of the spaces in a list, as pure functions (with tests).
 - `mods/space-groups/store.js`: the shared-state helpers and Open in file manager.
 - `mods/space-groups/update.js` and `version.js`: new versions, copied from DB Explorer (`REPO` and `NAME` changed). Once a day, and never while `checking()` is true, `git ls-remote --tags --refs <repo>.git` finds the newest release tag (pre-releases are ignored); the time and result are kept in `data/space-groups/updates.json`. When it is newer than `mod.json`'s version, the sidebar shows a note (only when it is wide, not on the rail) with **Update**, **What's new**, **Not now** (skip that version) and **Stop checking** (`"off": true`). **Update** clones only that tag, checks that its `mod.json` has that version, runs `herdr-app check` on it, moves the old folder to `<folder>.old`, copies the new one, and moves the old one back if the copy fails. A linked folder gets no button: "run git pull in <target>". Herdr hot-reloads the mod after the copy, so no new tab is needed.
 - `mods/space-groups/icons/`: Lucide icons copied from Herdr's `workspace-chrome` mod, so the mod does not depend on another mod's files.
@@ -84,7 +86,8 @@ The mod installs no keys.
 - A new list from the header button shows as an empty section; right-click a space → Add to List › → that list moves the space under it.
 - A space in a list shows **Move to List ›** with the list's name, and **Remove from "name"** on the first level; a space in no list has no Remove item.
 - Pin space moves the space under a new Pinned header at the top; Unpin moves it back.
-- Dragging a space onto a row inside a list puts it in that list.
+- Dragging a space onto a row inside a list puts it in that list, at that place. Dragging inside a list changes its order, also for worktree spaces.
+- Right-click a list → Sort by name sorts its spaces A to Z, and the order is still there after Herdr restarts.
 - Right-click empty space in the list shows New list… and New space.
 - Open in file manager opens the folder in the system file manager.
 - Lists, pins and folded sections are still there after Herdr restarts.

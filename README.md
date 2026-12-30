@@ -36,12 +36,13 @@ All of Herdr's own sidebar still works: space marks (color dots or letters, in S
 | Put a space in a list | Right-click the space → **Add to List ›** → the list. Or drag the space onto the list's name, or onto any space that is already in that list. |
 | Move a space to a different list | Right-click → **Move to List ›** → the other list |
 | Take a space out of its list | Right-click → **Remove from "list name"**. Or drag it onto a space in the main list. |
+| Sort the spaces in a list | Drag a space up or down in the list. Or right-click the list's name → **Sort by name** (A to Z, one time; you can then drag spaces, and new spaces go to the end). |
 | Pin or unpin a space | Right-click → **Pin space** / **Unpin space**. Or drag it onto **Pinned**. |
 | Fold or open a list | Click the list's name. A folded list still shows the space you are in, for example after you click an agent in that space. |
 | Rename or delete a list | Right-click the list's name. When you delete a list, its spaces go back to the main list. They do not close. |
 | Open a space's folder | Right-click → **Open in file manager** (spaces on this computer only) |
 
-The sidebar shows **Pinned** first, then your lists, then all other spaces. Herdr saves your pins and lists, so they stay after a restart.
+The sidebar shows **Pinned** first, then your lists, then all other spaces. Each list has its own order. Herdr saves your pins, lists and their order, so they stay after a restart.
 
 ## Install
 
@@ -94,7 +95,7 @@ Change `"mod": "space-groups"` back to `"mod": "spaces"` in your layout, or swit
 
 - **Tested with:** herdr-app 0.1.19 on Linux (GNOME), in a copy of its new layout and in a copy of the 0.1.18 layout. It is made to work with herdr-app 0.1.18 too, but that is not tested. The macOS and Windows file manager commands (`open`, `explorer`) are included but not tested yet.
 - **Earlier name:** this mod was first called Space Groups. Its folder, its id in your layout and its saved keys still use `space-groups`, so nothing changes for an existing install.
-- **Where your lists are saved:** in Herdr's shared state (`~/.config/herdr-app/shared.json`), under the keys `space-groups.pins`, `space-groups.folders`, `space-groups.assign` and `space-groups.folded`. When you close a space, the mod removes it from its pin and its list.
+- **Where your lists are saved:** in Herdr's shared state (`~/.config/herdr-app/shared.json`), under the keys `space-groups.pins`, `space-groups.folders`, `space-groups.assign`, `space-groups.order` and `space-groups.folded`. When you close a space, the mod removes it from its pin and its list.
 - **What it runs:** `git` (read-only, for the branch shown next to each space, as Herdr's own sidebar does), `hc machine ls` (for remote machines, as Herdr's sidebar does), and, only when you click **Open in file manager**, `gio open` or `xdg-open` on Linux, `open` on macOS, or `explorer` on Windows.
 - **Network:** its only network request is the daily update check: `git ls-remote --tags` to this GitHub repo. It sends nothing else. Click **Stop checking** to turn it off (see [Updates](#updates)). **Update** downloads a release from the same repo, only when you click it.
 - **Remote spaces:** lists and pins work for spaces on any machine. **Open in file manager** shows only for spaces on this computer, because the folder of a remote space is not on your disk.
@@ -107,8 +108,9 @@ mods/space-groups/
   spaces.js  the space list (from Herdr's sidebar), plus Pinned, the lists and drag targets
   menu.js    the right-click menus and the list name dialog
   store.js   pins, lists and assignments in shared state; Open in file manager
+  order.js   the order of the spaces in a list
   update.js  the daily check for new versions and the Update button
-  version.js version numbers and tags (tests: node --test mods/space-groups/*.test.js)
+  version.js version numbers and tags (tests of order.js and version.js: node --test mods/space-groups/*.test.js)
   mod.json   the title and the version
   icons/     Lucide icons (ISC license)
 RECIPE.md    the brief: enough for an agent to build or install the mod

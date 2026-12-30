@@ -1,6 +1,6 @@
 // The right-click menu, opened as a popup with props
 //   { role: "menu", kind: "space", id }   a space: pin, list, file manager, and Herdr's own items (Color too)
-//   { role: "menu", kind: "folder", id }  a folder: rename, delete
+//   { role: "menu", kind: "folder", id }  a folder: rename, sort by name, delete
 // and the name dialog, props { role: "prompt", action: "new-folder" | "rename-folder", id?, space?, value? }.
 // ↑/↓ move, Enter runs, Esc closes.
 import { div, svg } from "gpui-kit";
@@ -9,7 +9,7 @@ import { run, props, closeOverlay, openOverlay, theme, spaces, exec, notify, sha
 import { DEFAULT_COLOR, PALETTE, markFill } from "./spaces.js";
 import {
   folders, folderOf, isPinned, togglePin, assign, deleteFolder, newFolder, renameFolder,
-  placeOf, openInFileManager, fileManagerName,
+  sectionIds, sortByName, placeOf, openInFileManager, fileManagerName,
 } from "./store.js";
 
 const ICON = (name) => `mods/space-groups/icons/${name}.svg`;
@@ -102,6 +102,7 @@ function folderItems(id) {
   if (!f) return [];
   return [
     { label: "Rename list…", icon: "square-pen", act: () => prompt({ action: "rename-folder", id, value: f.name }) },
+    ...(sectionIds(id).length > 1 ? [{ label: "Sort by name", icon: "arrow-down-a-z", act: () => sortByName(id) }] : []),
     { label: "Delete list", icon: "x", rule: true, act: () => deleteFolder(id) },
   ];
 }
